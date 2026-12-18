@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { DM_Mono, Figtree, Source_Serif_4 } from "next/font/google";
 import { RevealObserver } from "@/components/reveal-observer";
 import { company, seo, siteUrl } from "@/data/site";
+import { withBase } from "@/lib/base-path";
 import "./globals.css";
 
 // Visually matched, freely licensed substitutes for the reference site's licensed fonts.
@@ -23,17 +24,21 @@ const mono = DM_Mono({
   display: "swap",
 });
 
+// metadataBase is the bare origin: Next.js adds the base path to file-based images itself,
+// so a base path here too would double it. Page URLs get the base path via withBase().
+const siteOrigin = new URL(siteUrl).origin;
+
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
+  metadataBase: new URL(siteOrigin),
   title: { default: seo.title, template: `%s | ${company.name}` },
   description: seo.description,
   keywords: seo.keywords,
   applicationName: company.name,
-  alternates: { canonical: "/" },
+  alternates: { canonical: withBase("/") },
   openGraph: {
     type: "website",
     locale: "en_IN",
-    url: "/",
+    url: withBase("/"),
     siteName: company.name,
     title: seo.title,
     description: seo.ogDescription,

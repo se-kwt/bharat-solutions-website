@@ -3,8 +3,11 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "predev": "node scripts/generate-seo-files.mjs",
     "dev": "next dev",
+    "prebuild": "node scripts/generate-seo-files.mjs",
     "build": "next build",
+    "build:pages": "STATIC_EXPORT=true next build",
     "start": "next start",
     "lint": "eslint"
   },

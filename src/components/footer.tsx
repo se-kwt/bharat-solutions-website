@@ -1,14 +1,8 @@
-import { cacheLife } from "next/cache";
+import { CopyrightYear } from "@/components/copyright-year";
 import { Icon } from "@/components/icons";
 import { Logo } from "@/components/logo";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { company, footer } from "@/data/site";
-
-async function CopyrightYear() {
-  "use cache";
-  cacheLife("days");
-  return <>{new Date().getFullYear()}</>;
-}
 
 const socialMeta = [
   { key: "x", label: "X (Twitter)", icon: "x-social" },

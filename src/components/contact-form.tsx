@@ -1,7 +1,7 @@
 "use client";
 
 import { useActionState, useEffect, useRef, useState, type FormEvent } from "react";
-import { sendContact } from "@/app/actions";
+import { sendContact } from "@/lib/contact-transport";
 import { Icon } from "@/components/icons";
 import { PREFILL_EVENT } from "@/components/prefill-link";
 import { Button } from "@/components/ui/button";

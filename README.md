@@ -21,6 +21,24 @@ npm start
 
 Checks: `npx next typegen && npx tsc --noEmit` (typegen creates the route types on a fresh clone) and `npm run lint`.
 
+## Deploy to GitHub Pages
+
+`.github/workflows/deploy-pages.yml` builds a static export (`npm run build:pages`) and deploys it on
+every push to `main`. One-time setup: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+
+Static hosting has no server, so on Pages the contact form validates in the browser and then opens
+the visitor's email app pre-filled. To receive submissions directly instead, create a form on a static
+form service (Formspree, Getform, Basin…) and add its URL as a repository variable named
+`FORM_ENDPOINT` (**Settings → Secrets and variables → Actions → Variables**), then re-run the workflow.
+
+To try the static build locally:
+
+```bash
+STATIC_EXPORT=true PAGES_BASE_PATH=/bharat-solutions-website npm run build
+```
+
+The output is in `out/`.
+
 ## Configure
 
 Copy `.env.example` to `.env.local` and fill in:
@@ -46,6 +64,8 @@ message pre-filled, so no enquiry is lost.
 | `src/components/contact-form.tsx`, `src/app/actions.ts`, `src/lib/contact-validation.ts` | Contact form, Server Action, shared validation. |
 | `src/components/logo.tsx`, `public/brand/*` | Vector logo (light, dark, mark). |
 | `src/app/opengraph-image.png`, `icon.svg`, `apple-icon.png` | Social card and icons. |
+| `scripts/generate-seo-files.mjs` | Writes `robots.txt` and `sitemap.xml` before each dev/build. |
+| `src/lib/contact-transport*.ts` | Form delivery: Server Action (server build) or browser-only (static build). |
 
 ## Design notes
 
