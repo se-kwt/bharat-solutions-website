@@ -1,0 +1,318 @@
+/* ==========================================================================
+   Bharat Solutions — design tokens
+   Single source of truth for colour, type, shape, spacing and motion.
+   Layout language inspired by an editorial B2B system (serif display,
+   geometric sans body, mono eyebrows, hairlines, quiet surfaces);
+   colours come from the Bharat Solutions logo (navy #0e223e, orange #e95c14).
+   Every text pairing below meets WCAG AA in both themes.
+   ========================================================================== */
+
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ---------- Light theme (default) ---------- */
+:root {
+  color-scheme: light;
+
+  /* Surfaces */
+  --background: #ffffff;
+  --surface: #fcf8ef;          /* warm cream: hero + highlighted bands */
+  --surface-muted: #f6f2ea;    /* quiet panels, tab track */
+  --card: #ffffff;
+  --tint-orange: #fdefe6;      /* pillar / icon tile tint */
+  --tint-navy: #eef1f6;
+
+  /* Text */
+  --foreground: #1a1a1e;       /* 17.3:1 on white */
+  --muted-foreground: #5f5f66; /* 6.2:1 on white, 5.8:1 on cream */
+
+  /* Brand */
+  --brand: #0e223e;            /* logo navy — 15.9:1 with white */
+  --brand-foreground: #ffffff;
+  --brand-muted: #b9c3d3;      /* secondary text on navy — 8.9:1 */
+  --accent: #b8470f;           /* orange for text — 5.3:1 on white, 5.0:1 on cream */
+  --accent-strong: #e95c14;    /* logo orange — icons, lines, chips (non-text) */
+  --accent-on: #0e223e;        /* content placed on --accent-strong — 4.6:1 */
+
+  /* Lines */
+  --border: #e2e2e2;
+  --border-strong: #cfcfd4;
+  --hairline: rgb(128 128 128 / 0.16);
+  --input: #8c8c93;            /* form field outline — 3.4:1 (non-text) */
+
+  /* States */
+  --ring: #e95c14;
+  --success: #226448;          /* 7.0:1 on white, 5.9:1 on its chip */
+  --destructive: #b91c1c;
+
+  /* Elevation */
+  --shadow-sm: 0 1px 2px 0 #0000000a;
+  --shadow-md: 0 1px 3px 0 #0000000f, 0 1px 2px -1px #0000000a;
+  --shadow-lg: 0 8px 24px -8px #0000001a;
+}
+
+/* ---------- Dark theme ---------- */
+.dark {
+  color-scheme: dark;
+
+  --background: #141417;
+  --surface: #1c1c20;
+  --surface-muted: #232327;
+  --card: #1f1f23;
+  --tint-orange: #2b2019;
+  --tint-navy: #1a2232;
+
+  --foreground: #fffdf9;       /* 18.6:1 */
+  --muted-foreground: #b9b9c0; /* 9.4:1 on bg, 8.2:1 on card */
+
+  --brand: #0e223e;
+  --brand-foreground: #ffffff;
+  --brand-muted: #b9c3d3;
+  --accent: #ff7a33;           /* 7.2:1 on bg */
+  --accent-strong: #ff7a33;
+  --accent-on: #141417;
+
+  --border: #2f2f35;
+  --border-strong: #45454d;
+  --hairline: rgb(255 255 255 / 0.1);
+  --input: #7a7a83;
+
+  --ring: #ff7a33;
+  --success: #4ea985;
+  --destructive: #ef6b5c;
+
+  --shadow-sm: 0 1px 2px 0 #00000040;
+  --shadow-md: 0 1px 3px 0 #00000052, 0 1px 2px -1px #00000040;
+  --shadow-lg: 0 12px 32px -12px #00000080;
+}
+
+/* ---------- Tailwind v4 theme bridge ---------- */
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-card: var(--card);
+  --color-tint-orange: var(--tint-orange);
+  --color-tint-navy: var(--tint-navy);
+  --color-foreground: var(--foreground);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-brand: var(--brand);
+  --color-brand-foreground: var(--brand-foreground);
+  --color-brand-muted: var(--brand-muted);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-on: var(--accent-on);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-hairline: var(--hairline);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-success: var(--success);
+  --color-destructive: var(--destructive);
+
+  /* Typography — fonts injected by next/font in layout.tsx */
+  --font-display: var(--font-source-serif), "Source Serif 4", Georgia, serif;
+  --font-sans: var(--font-figtree), "Figtree", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-dm-mono), "DM Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --shadow-sm: var(--shadow-sm);
+  --shadow-md: var(--shadow-md);
+  --shadow-lg: var(--shadow-lg);
+}
+
+@theme {
+  /* Type scale (desktop values; display steps scale fluidly) */
+  --text-display-1: clamp(2.375rem, 1.55rem + 3.3vw, 3.5rem); /* 38 → 56px */
+  --text-display-1--line-height: 1.1;
+  --text-display-1--letter-spacing: -0.02em;
+  --text-display-2: clamp(2rem, 1.6rem + 1.6vw, 2.5rem);      /* 32 → 40px */
+  --text-display-2--line-height: 1.1;
+  --text-display-2--letter-spacing: -0.02em;
+  --text-display-3: clamp(1.625rem, 1.35rem + 1.1vw, 2rem);   /* 26 → 32px */
+  --text-display-3--line-height: 1.3;
+  --text-display-3--letter-spacing: -0.02em;
+  --text-title: 1.25rem;            /* 20px card titles */
+  --text-title--line-height: 1.2;
+  --text-body-l: 1.125rem;          /* 18px */
+  --text-body-l--line-height: 1.4;
+  --text-body-m: 1rem;              /* 16px */
+  --text-body-m--line-height: 1.4;
+  --text-eyebrow: 0.875rem;         /* 14px mono uppercase */
+  --text-eyebrow--line-height: 1.25;
+  --text-eyebrow--letter-spacing: 0.1em;
+
+  --font-weight-book: 450;
+
+  /* Shape — single radius base, multipliers as in shadcn */
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+
+  /* Motion */
+  --ease-swap: cubic-bezier(0.785, 0.135, 0.15, 0.86);
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Layout */
+  --container-site: 1476px;
+}
+
+/* ---------- Layout utilities ---------- */
+@utility container-site {
+  width: 100%;
+  max-width: calc(var(--container-site) + 2 * 80px);
+  margin-inline: auto;
+  padding-inline: 20px;
+  @media (width >= 48rem) {
+    padding-inline: 40px;
+  }
+  @media (width >= 80rem) {
+    padding-inline: 80px;
+  }
+}
+
+@utility section-y {
+  padding-block: 5rem;
+  @media (width >= 64rem) {
+    padding-block: 8rem;
+  }
+}
+
+@utility eyebrow {
+  font-family: var(--font-mono);
+  font-size: var(--text-eyebrow);
+  line-height: var(--text-eyebrow--line-height);
+  letter-spacing: var(--text-eyebrow--letter-spacing);
+  text-transform: uppercase;
+}
+
+/* ---------- Base ---------- */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 88px; /* sticky header + breathing room */
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    transition: background-color 200ms linear, color 200ms linear;
+  }
+  @media (width >= 48rem) {
+    body {
+      font-size: 1.125rem;
+    }
+  }
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  ::selection {
+    background: color-mix(in srgb, var(--accent-strong) 28%, transparent);
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+}
+
+/* ---------- Scroll reveal ----------
+   Content is only hidden when JS has confirmed it can reveal it
+   (html.js), and never when reduced motion is requested. */
+html.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 700ms var(--ease-out-soft),
+    transform 700ms var(--ease-out-soft);
+  transition-delay: calc(var(--reveal-index, 0) * 80ms);
+}
+html.js [data-reveal].is-inview {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- CTA button label swap ---------- */
+.btn-label {
+  display: inline-grid;
+  overflow: hidden;
+}
+.btn-label > span {
+  grid-area: 1 / 1;
+  transition: transform 500ms var(--ease-swap);
+}
+.btn-label > span:last-child {
+  transform: translateY(110%);
+}
+.group\/btn:hover .btn-label > span:first-child,
+.group\/btn:focus-visible .btn-label > span:first-child {
+  transform: translateY(-110%);
+}
+.group\/btn:hover .btn-label > span:last-child,
+.group\/btn:focus-visible .btn-label > span:last-child {
+  transform: none;
+}
+
+/* ---------- Reduced motion: skip to end states ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+  html.js [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- Keyframes ---------- */
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes progress-sheen {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(250%);
+  }
+}
+
+/* ---------- FAQ accordion (smooth open where supported) ---------- */
+:root {
+  interpolate-size: allow-keywords;
+}
+.faq-item::details-content {
+  block-size: 0;
+  overflow: hidden;
+  transition:
+    block-size 300ms var(--ease-out-soft),
+    content-visibility 300ms allow-discrete;
+}
+.faq-item[open]::details-content {
+  block-size: auto;
+}

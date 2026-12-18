@@ -1,0 +1,53 @@
+import { ContactForm } from "@/components/contact-form";
+import { Icon } from "@/components/icons";
+import { company, contact } from "@/data/site";
+
+export function Contact() {
+  const whatsapp = company.whatsappEnabled ? `https://wa.me/${company.phoneHref.replace(/\D/g, "")}` : null;
+  return (
+    <section id="contact" aria-labelledby="contact-title" className="section-y">
+      <div className="container-site grid gap-12 lg:grid-cols-12 lg:gap-5">
+        <div className="flex flex-col gap-6 lg:col-span-5" data-reveal-group>
+          <p data-reveal className="eyebrow">
+            {contact.eyebrow}
+          </p>
+          <h2 id="contact-title" data-reveal className="font-display text-display-2 font-[350]">
+            {contact.title}
+          </h2>
+          <p data-reveal className="text-muted-foreground">
+            {contact.description}
+          </p>
+          <ul data-reveal className="mt-2 divide-y divide-hairline border-y border-hairline">
+            {contact.details.map((d) => (
+              <li key={d.label} className="flex items-center gap-4 py-5">
+                <span className="grid size-10 shrink-0 place-items-center rounded-md bg-tint-orange text-accent">
+                  <Icon name={d.icon} className="size-5" />
+                </span>
+                <div className="min-w-0">
+                  <p className="eyebrow text-xs text-muted-foreground">{d.label}</p>
+                  {d.href ? (
+                    <a href={d.href} className="break-words text-body-l underline decoration-accent-strong decoration-1 underline-offset-4 hover:opacity-80">
+                      {d.value}
+                    </a>
+                  ) : (
+                    <p className="text-body-l">{d.value}</p>
+                  )}
+                </div>
+              </li>
+            ))}
+            {whatsapp && (
+              <li className="py-5">
+                <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="text-body-m underline decoration-accent-strong underline-offset-4">
+                  Message us on WhatsApp<span className="sr-only"> (opens in a new tab)</span>
+                </a>
+              </li>
+            )}
+          </ul>
+        </div>
+        <div className="lg:col-span-6 lg:col-start-7" data-reveal>
+          <ContactForm />
+        </div>
+      </div>
+    </section>
+  );
+}
