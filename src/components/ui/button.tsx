@@ -38,6 +38,16 @@ const variants: Record<Variant, { root: string; chip: string }> = {
   },
 };
 
+/** Two arrows in one tile: on hover the first slides out, the second slides in. */
+function Arrow({ className }: { className: string }) {
+  return (
+    <span className="btn-arrow" aria-hidden="true">
+      <Icon name="arrow-right" className={className} strokeWidth={2} />
+      <Icon name="arrow-right" className={className} strokeWidth={2} />
+    </span>
+  );
+}
+
 function Inner({ children, size, chip }: { children: ReactNode; size: Size; chip: string }) {
   return (
     <>
@@ -52,11 +62,7 @@ function Inner({ children, size, chip }: { children: ReactNode; size: Size; chip
           chip,
         )}
       >
-        <Icon
-          name="arrow-right"
-          className="size-3.5 transition-transform duration-200 ease-out group-hover/btn:translate-x-0.5"
-          strokeWidth={2}
-        />
+        <Arrow className="size-3.5" />
       </span>
     </>
   );
@@ -116,8 +122,8 @@ export function ArrowLink({
         <span>{children}</span>
         <span aria-hidden="true">{children}</span>
       </span>
-      <span className="grid size-5 place-items-center rounded-xs bg-foreground/[0.08] transition-colors duration-200 group-hover/btn:bg-accent-strong group-hover/btn:text-[#0e223e]">
-        <Icon name="arrow-right" className="size-3" strokeWidth={2} />
+      <span className="grid size-5 place-items-center rounded-xs bg-foreground/[0.08] transition-colors duration-200 group-hover/btn:bg-accent-strong group-hover/btn:text-[#0e223e] group-hover/btn:delay-200 group-focus-visible/btn:bg-accent-strong group-focus-visible/btn:text-[#0e223e]">
+        <Arrow className="size-3" />
       </span>
     </a>
   );

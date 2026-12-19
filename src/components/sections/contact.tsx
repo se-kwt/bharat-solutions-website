@@ -1,3 +1,4 @@
+import { LineReveal } from "@/components/ui/line-reveal";
 import { ContactForm } from "@/components/contact-form";
 import { Icon } from "@/components/icons";
 import { company, contact } from "@/data/site";
@@ -11,8 +12,8 @@ export function Contact() {
           <p data-reveal className="eyebrow">
             {contact.eyebrow}
           </p>
-          <h2 id="contact-title" data-reveal className="font-display text-display-2 font-[350]">
-            {contact.title}
+          <h2 id="contact-title" data-lines className="font-display text-display-2 font-[350]">
+            <LineReveal segments={[{ text: contact.title }]} />
           </h2>
           <p data-reveal className="text-muted-foreground">
             {contact.description}
@@ -26,7 +27,7 @@ export function Contact() {
                 <div className="min-w-0">
                   <p className="eyebrow text-xs text-muted-foreground">{d.label}</p>
                   {d.href ? (
-                    <a href={d.href} className="break-words text-body-l underline decoration-accent-strong decoration-1 underline-offset-4 hover:opacity-80">
+                    <a href={d.href} className="link-redraw link-redraw-accent break-words text-body-l">
                       {d.value}
                     </a>
                   ) : (
@@ -37,7 +38,7 @@ export function Contact() {
             ))}
             {whatsapp && (
               <li className="py-5">
-                <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="text-body-m underline decoration-accent-strong underline-offset-4">
+                <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="link-redraw link-redraw-accent text-body-m">
                   Message us on WhatsApp<span className="sr-only"> (opens in a new tab)</span>
                 </a>
               </li>

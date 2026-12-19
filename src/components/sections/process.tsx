@@ -128,7 +128,7 @@ export function Process() {
 
 function StepVisual({ index, title, rows }: { index: number; title: string; rows: string[] }) {
   return (
-    <div aria-hidden="true" className="relative overflow-hidden rounded-lg bg-surface p-6 sm:p-10">
+    <div aria-hidden="true" data-trace className="relative overflow-hidden rounded-lg bg-surface p-6 sm:p-10">
       <svg viewBox="0 0 400 260" className="pointer-events-none absolute inset-0 size-full" preserveAspectRatio="none">
         <path
           d={
@@ -142,6 +142,8 @@ function StepVisual({ index, title, rows }: { index: number; title: string; rows
           stroke="var(--accent-strong)"
           strokeWidth="1.25"
           vectorEffect="non-scaling-stroke"
+          pathLength={1}
+          className="clinia-trace"
         />
       </svg>
       <div className="relative mx-auto max-w-sm rounded-lg border border-border bg-card p-5 shadow-lg">

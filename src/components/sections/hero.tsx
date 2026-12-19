@@ -2,21 +2,23 @@ import { Icon } from "@/components/icons";
 import { ButtonLink } from "@/components/ui/button";
 import { hero, highlights } from "@/data/site";
 import { cn } from "@/lib/cn";
+import { LineReveal } from "@/components/ui/line-reveal";
 
 export function Hero() {
   return (
     <section id="home" aria-labelledby="hero-title" className="relative overflow-hidden">
       <div className="container-site grid items-center gap-14 pb-16 pt-12 md:pt-16 lg:grid-cols-12 lg:gap-5 lg:pb-24 lg:pt-20">
-        <div className="flex flex-col items-start gap-6 lg:col-span-6 xl:col-span-5" data-reveal-group>
+        <div className="flex flex-col items-start gap-6 lg:col-span-6 xl:col-span-5" data-reveal-group data-enter-initial>
           <p data-reveal className="eyebrow text-foreground">
             {hero.eyebrow}
           </p>
           <h1
             id="hero-title"
-            data-reveal
+            data-lines
+            data-enter-initial
             className="max-w-[12ch] font-display text-display-1 font-[350] sm:max-w-[14ch]"
           >
-            <HighlightedTitle title={hero.title} highlight={hero.titleHighlight} />
+            <LineReveal segments={titleSegments(hero.title, hero.titleHighlight)} />
           </h1>
           <p data-reveal className="max-w-md text-body-l text-muted-foreground">
             {hero.description}
@@ -29,7 +31,7 @@ export function Hero() {
           </div>
         </div>
 
-        <div className="lg:col-span-6 xl:col-span-6 xl:col-start-7" data-reveal>
+        <div className="lg:col-span-6 xl:col-span-6 xl:col-start-7" data-reveal data-trace data-loop data-enter-initial>
           <HeroVisual />
         </div>
       </div>
@@ -63,6 +65,8 @@ function HeroVisual() {
             stroke="var(--accent-strong)"
             strokeWidth="1.5"
             vectorEffect="non-scaling-stroke"
+            pathLength={1}
+            className="clinia-trace"
           />
           <path
             d="M-20 380 C 160 360, 240 200, 380 230 S 560 380, 640 300"
@@ -71,6 +75,9 @@ function HeroVisual() {
             strokeOpacity=".35"
             strokeWidth="1"
             vectorEffect="non-scaling-stroke"
+            pathLength={1}
+            className="clinia-trace"
+            style={{ animationDelay: "200ms" }}
           />
         </svg>
 
@@ -162,14 +169,12 @@ function Highlights() {
   );
 }
 
-function HighlightedTitle({ title, highlight }: { title: string; highlight: string }) {
+function titleSegments(title: string, highlight: string) {
   const i = title.indexOf(highlight);
-  if (i < 0) return <>{title}</>;
-  return (
-    <>
-      {title.slice(0, i)}
-      <span className="text-accent">{highlight}</span>
-      {title.slice(i + highlight.length)}
-    </>
-  );
+  if (i < 0) return [{ text: title }];
+  return [
+    { text: title.slice(0, i) },
+    { text: highlight, className: "text-accent" },
+    { text: title.slice(i + highlight.length) },
+  ];
 }

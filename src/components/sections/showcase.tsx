@@ -1,3 +1,4 @@
+import { LineReveal } from "@/components/ui/line-reveal";
 import { Icon } from "@/components/icons";
 import { LogoMark } from "@/components/logo";
 import { ArrowLink } from "@/components/ui/button";
@@ -11,8 +12,10 @@ export function Showcase() {
           <p data-reveal className="eyebrow">
             {showcase.eyebrow}
           </p>
-          <h2 id="showcase-title" data-reveal className="font-display text-display-2 font-[350]">
-            <span className="text-accent">{showcase.titleLead}</span> {showcase.titleRest}
+          <h2 id="showcase-title" data-lines className="font-display text-display-2 font-[350]">
+            <LineReveal
+              segments={[{ text: `${showcase.titleLead} `, className: "text-accent" }, { text: showcase.titleRest }]}
+            />
           </h2>
           <p data-reveal className="text-muted-foreground">
             {showcase.problem}

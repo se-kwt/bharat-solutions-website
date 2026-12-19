@@ -12,7 +12,8 @@ const socialMeta = [
 
 export function Footer() {
   const socials = socialMeta.filter((s) => company.social[s.key]);
-  const linkClass = "text-body-m text-muted-foreground transition-colors duration-200 hover:text-foreground";
+  const linkClass =
+    "link-redraw text-body-m text-muted-foreground transition-colors duration-200 hover:text-foreground";
   return (
     <footer className="border-t border-hairline">
       <div className="container-site">

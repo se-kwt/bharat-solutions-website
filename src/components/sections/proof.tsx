@@ -10,10 +10,11 @@ export function Proof() {
           {/* Philosophy note (stands in for testimonials until real ones are supplied) */}
           <figure
             data-reveal
+            data-trace
             className="relative flex flex-col justify-between gap-12 overflow-hidden rounded-lg bg-brand p-7 text-white sm:p-10 lg:col-span-7"
           >
             <svg aria-hidden="true" viewBox="0 0 400 300" className="pointer-events-none absolute inset-0 size-full opacity-60" preserveAspectRatio="none">
-              <path d="M180 320 C 220 200, 300 240, 330 140 S 380 20, 430 -10" fill="none" stroke="#e95c14" strokeWidth="1.25" vectorEffect="non-scaling-stroke" />
+              <path d="M180 320 C 220 200, 300 240, 330 140 S 380 20, 430 -10" fill="none" stroke="#e95c14" strokeWidth="1.25" vectorEffect="non-scaling-stroke" pathLength={1} className="clinia-trace" />
             </svg>
             <span aria-hidden="true" className="relative font-display text-6xl leading-none text-accent-strong">
               &ldquo;

@@ -1,10 +1,15 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 
-/** Year baked in at build time, refreshed in the browser so it never goes stale between builds. */
+const noop = () => () => {};
+
+/** Current year on the client; the build year during prerender. */
 export function CopyrightYear() {
-  const [year, setYear] = useState(process.env.NEXT_PUBLIC_BUILD_YEAR ?? "");
-  useEffect(() => setYear(String(new Date().getFullYear())), []);
+  const year = useSyncExternalStore(
+    noop,
+    () => String(new Date().getFullYear()),
+    () => process.env.NEXT_PUBLIC_BUILD_YEAR ?? "",
+  );
   return <>{year}</>;
 }

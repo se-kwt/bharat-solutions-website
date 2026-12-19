@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { cn } from "@/lib/cn";
+import { LineReveal } from "@/components/ui/line-reveal";
 
 type Props = {
   eyebrow?: string;
@@ -26,19 +27,24 @@ export function SectionHeading({
 }: Props) {
   return (
     <div
-      data-reveal
+      data-reveal-group
       className={cn(
         "flex flex-col gap-5",
         align === "center" ? "mx-auto max-w-3xl items-center text-center" : "max-w-2xl",
         className,
       )}
     >
-      {eyebrow && <p className="eyebrow text-foreground">{eyebrow}</p>}
-      <Tag id={id} className="font-display text-display-2 font-[350]">
-        {lead && <span className="text-accent">{lead} </span>}
-        {title}
+      {eyebrow && (
+        <p data-reveal className="eyebrow text-foreground">
+          {eyebrow}
+        </p>
+      )}
+      <Tag id={id} data-lines className="font-display text-display-2 font-[350]">
+        <LineReveal segments={[...(lead ? [{ text: `${lead} `, className: "text-accent" }] : []), { text: title }]} />
       </Tag>
-      {description && <p className="max-w-2xl text-muted-foreground">{description}</p>}
+      {description && <p data-reveal className="max-w-2xl text-muted-foreground">
+          {description}
+        </p>}
     </div>
   );
 }

@@ -59,7 +59,7 @@ export const viewport: Viewport = {
 };
 
 // Runs before paint: applies the saved or system theme and flags JS for scroll reveals.
-const themeScript = `(function(){var r=document.documentElement;r.classList.add('js');try{var t=localStorage.getItem('theme');var d=t?t==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;if(d)r.classList.add('dark');r.style.colorScheme=d?'dark':'light';}catch(e){}})();`;
+const themeScript = `(function(){var r=document.documentElement;r.classList.add('js');setTimeout(function(){document.querySelectorAll('[data-enter-initial]:not([data-enter])').forEach(function(e){e.setAttribute('data-enter','in')})},2500);try{var t=localStorage.getItem('theme');var d=t?t==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;if(d)r.classList.add('dark');r.style.colorScheme=d?'dark':'light';}catch(e){}})();`;
 
 const organizationJsonLd = {
   "@context": "https://schema.org",
