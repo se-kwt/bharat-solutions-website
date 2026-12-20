@@ -4,6 +4,8 @@ import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { Icon } from "@/components/icons";
 import { Logo } from "@/components/logo";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { SiteLink } from "@/components/ui/site-link";
+import { usePathname } from "next/navigation";
 import { ButtonLink } from "@/components/ui/button";
 import { company, nav, services } from "@/data/site";
 import { cn } from "@/lib/cn";
@@ -19,6 +21,9 @@ export function Header() {
   const drawerButtonRef = useRef<HTMLButtonElement>(null);
   const drawerRef = useRef<HTMLDivElement>(null);
   const hoverTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const pathname = usePathname();
+  const isCurrent = (href: string) =>
+    href !== "/" && !href.includes("#") && (pathname === href || pathname.startsWith(`${href}/`));
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -115,9 +120,9 @@ export function Header() {
       </a>
 
       <div className="container-site flex h-[70px] items-center justify-between gap-6">
-        <a href="#home" className="shrink-0 rounded-xs text-brand dark:text-white" aria-label={`${company.name} — home`}>
+        <SiteLink href="/" className="shrink-0 rounded-xs text-brand dark:text-white" aria-label={`${company.name} — home`}>
           <Logo className="h-9 w-auto md:h-10" title={company.name} />
-        </a>
+        </SiteLink>
 
         {/* Desktop navigation */}
         <nav aria-label="Primary" className="hidden lg:block">
@@ -131,7 +136,7 @@ export function Header() {
                     aria-expanded={menuOpen}
                     aria-controls={menuId}
                     onClick={() => setMenuOpen((o) => !o)}
-                    className={navLinkClass}
+                    className={cn(navLinkClass, isCurrent(link.href) && "text-accent")}
                   >
                     {link.label}
                     <Icon
@@ -142,9 +147,13 @@ export function Header() {
                 </li>
               ) : (
                 <li key={link.label}>
-                  <a href={link.href} className={navLinkClass}>
+                  <SiteLink
+                    href={link.href}
+                    aria-current={isCurrent(link.href) ? "page" : undefined}
+                    className={cn(navLinkClass, "aria-[current=page]:text-accent")}
+                  >
                     {link.label}
-                  </a>
+                  </SiteLink>
                 </li>
               ),
             )}
@@ -196,13 +205,22 @@ export function Header() {
             </div>
             <div className="space-y-3">
               <p className="text-body-m text-muted-foreground">{nav.menuFooter.text}</p>
-              <a
-                href={nav.menuFooter.cta.href}
-                onClick={() => closeMenu()}
-                className="text-body-m font-medium underline decoration-accent-strong underline-offset-4 hover:opacity-80"
-              >
-                {nav.menuFooter.cta.label}
-              </a>
+              <div className="flex flex-col items-start gap-2">
+                <SiteLink
+                  href={nav.menuFooter.cta.href}
+                  onClick={() => closeMenu()}
+                  className="link-redraw link-redraw-accent text-body-m font-medium"
+                >
+                  {nav.menuFooter.cta.label}
+                </SiteLink>
+                <SiteLink
+                  href={nav.menuFooter.overview.href}
+                  onClick={() => closeMenu()}
+                  className="link-redraw text-body-m text-muted-foreground"
+                >
+                  {nav.menuFooter.overview.label}
+                </SiteLink>
+              </div>
             </div>
           </div>
           <ul className="col-span-9 grid grid-cols-3 gap-2">
@@ -212,10 +230,11 @@ export function Header() {
                 className="motion-safe:animate-[menu-in_400ms_var(--ease-out-soft)_both]"
                 style={{ animationDelay: `${i * 60}ms` }}
               >
-                <a
-                  href="#services"
+                <SiteLink
+                  href={`/services/${s.slug}`}
                   onClick={() => closeMenu()}
-                  className="group flex h-full gap-4 rounded-lg p-4 transition-colors duration-200 ease-linear hover:bg-foreground/[0.04]"
+                  aria-current={isCurrent(`/services/${s.slug}`) ? "page" : undefined}
+                  className="group flex h-full gap-4 rounded-lg p-4 transition-colors duration-200 ease-linear hover:bg-foreground/[0.04] aria-[current=page]:bg-foreground/[0.04]"
                 >
                   <span className="grid size-9 shrink-0 place-items-center rounded-md bg-tint-orange text-accent">
                     <Icon name={s.icon} className="size-5" />
@@ -224,7 +243,7 @@ export function Header() {
                     <span className="block text-body-m font-book">{s.title}</span>
                     <span className="block text-sm leading-snug text-muted-foreground">{s.description}</span>
                   </span>
-                </a>
+                </SiteLink>
               </li>
             ))}
           </ul>
@@ -245,14 +264,15 @@ export function Header() {
           <ul className="divide-y divide-hairline border-y border-hairline">
             {nav.links.map((link) => (
               <li key={link.label}>
-                <a
+                <SiteLink
                   href={link.href}
                   onClick={() => setDrawerOpen(false)}
-                  className="flex items-center justify-between py-4 font-display text-[1.75rem] font-[350] leading-tight"
+                  aria-current={isCurrent(link.href) ? "page" : undefined}
+                  className="flex items-center justify-between py-4 font-display text-[1.75rem] font-[350] leading-tight aria-[current=page]:text-accent"
                 >
                   {link.label}
                   <Icon name="arrow-right" className="size-5 text-muted-foreground" />
-                </a>
+                </SiteLink>
               </li>
             ))}
           </ul>
@@ -261,14 +281,14 @@ export function Header() {
             <ul className="grid grid-cols-1 gap-1 sm:grid-cols-2">
               {services.items.map((s) => (
                 <li key={s.slug}>
-                  <a
-                    href="#services"
+                  <SiteLink
+                    href={`/services/${s.slug}`}
                     onClick={() => setDrawerOpen(false)}
                     className="flex items-center gap-3 rounded-md py-2 text-body-m"
                   >
                     <Icon name={s.icon} className="size-5 text-accent" />
                     {s.title}
-                  </a>
+                  </SiteLink>
                 </li>
               ))}
             </ul>

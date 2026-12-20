@@ -93,7 +93,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd).replace(/</g, "\\u003c") }}
         />
       </head>
-      <body>
+      <body id="top">
         {children}
         <RevealObserver />
       </body>

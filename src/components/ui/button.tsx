@@ -1,12 +1,13 @@
 import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode } from "react";
 import { Icon } from "@/components/icons";
 import { cn } from "@/lib/cn";
+import { SiteLink } from "@/components/ui/site-link";
 
 type Variant = "primary" | "secondary" | "inverse" | "ghost-inverse";
 type Size = "md" | "sm";
 
 const base =
-  "group/btn relative inline-flex shrink-0 items-center rounded-sm font-mono uppercase tracking-[0.06em] " +
+  "group/btn relative inline-flex shrink-0 items-center whitespace-nowrap rounded-sm font-mono uppercase tracking-[0.06em] " +
   "transition-colors duration-200 ease-linear select-none " +
   "focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-ring " +
   "disabled:pointer-events-none disabled:opacity-60";
@@ -75,15 +76,16 @@ export function ButtonLink({
   size = "md",
   className,
   children,
+  href,
   ...rest
-}: Common & AnchorHTMLAttributes<HTMLAnchorElement>) {
+}: Common & AnchorHTMLAttributes<HTMLAnchorElement> & { href: string }) {
   const v = variants[variant];
   return (
-    <a className={cn(base, sizes[size], v.root, className)} {...rest}>
+    <SiteLink href={href} className={cn(base, sizes[size], v.root, className)} {...rest}>
       <Inner size={size} chip={v.chip}>
         {children}
       </Inner>
-    </a>
+    </SiteLink>
   );
 }
 
@@ -108,10 +110,12 @@ export function Button({
 export function ArrowLink({
   className,
   children,
+  href,
   ...rest
-}: { className?: string; children: ReactNode } & AnchorHTMLAttributes<HTMLAnchorElement>) {
+}: { className?: string; children: ReactNode; href: string } & AnchorHTMLAttributes<HTMLAnchorElement>) {
   return (
-    <a
+    <SiteLink
+      href={href}
       className={cn(
         "group/btn inline-flex items-center gap-3 rounded-xs font-mono text-[0.8125rem] uppercase tracking-[0.06em] text-foreground",
         className,
@@ -125,6 +129,6 @@ export function ArrowLink({
       <span className="grid size-5 place-items-center rounded-xs bg-foreground/[0.08] transition-colors duration-200 group-hover/btn:bg-accent-strong group-hover/btn:text-[#0e223e] group-hover/btn:delay-200 group-focus-visible/btn:bg-accent-strong group-focus-visible/btn:text-[#0e223e]">
         <Arrow className="size-3" />
       </span>
-    </a>
+    </SiteLink>
   );
 }

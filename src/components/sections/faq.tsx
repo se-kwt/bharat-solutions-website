@@ -2,7 +2,7 @@ import { Icon } from "@/components/icons";
 import { ArrowLink } from "@/components/ui/button";
 import { faq } from "@/data/site";
 
-export function Faq() {
+export function Faq({ ctaHref = faq.cta.href }: { ctaHref?: string } = {}) {
   return (
     <section id="faq" aria-labelledby="faq-title" className="section-y">
       <div className="container-site grid gap-12 lg:grid-cols-12 lg:gap-5">
@@ -12,7 +12,7 @@ export function Faq() {
             {faq.title}
           </h2>
           <p className="text-muted-foreground">{faq.description}</p>
-          <ArrowLink href={faq.cta.href} className="mt-2">
+          <ArrowLink href={ctaHref} className="mt-2">
             {faq.cta.label}
           </ArrowLink>
         </div>

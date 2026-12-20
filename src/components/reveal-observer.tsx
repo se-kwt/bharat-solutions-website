@@ -1,5 +1,6 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 
 /**
@@ -31,8 +32,12 @@ function indexLines(el: HTMLElement) {
 }
 
 export function RevealObserver() {
+  // Re-scan on every client-side navigation so new pages animate too.
+  const pathname = usePathname();
   useEffect(() => {
-    const targets = Array.from(document.querySelectorAll<HTMLElement>(SELECTOR));
+    const targets = Array.from(document.querySelectorAll<HTMLElement>(SELECTOR)).filter(
+      (el) => el.dataset.enter !== "in",
+    );
 
     document.querySelectorAll<HTMLElement>("[data-reveal-group]").forEach((group) => {
       group.querySelectorAll<HTMLElement>("[data-reveal]").forEach((el, i) => {
@@ -89,7 +94,7 @@ export function RevealObserver() {
       window.removeEventListener("resize", onResize);
       cancelAnimationFrame(raf);
     };
-  }, []);
+  }, [pathname]);
 
   return null;
 }

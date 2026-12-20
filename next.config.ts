@@ -16,6 +16,7 @@ const nextConfig: NextConfig = {
     : { cacheComponents: true, partialPrefetching: true }),
   env: {
     NEXT_PUBLIC_BASE_PATH: isStatic ? basePath : "",
+    NEXT_PUBLIC_TRAILING_SLASH: isStatic ? "true" : "",
     NEXT_PUBLIC_BUILD_YEAR: String(new Date().getFullYear()),
   },
   turbopack: {

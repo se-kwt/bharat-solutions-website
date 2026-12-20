@@ -1,7 +1,10 @@
 # Bharat Solutions — website
 
-Single-page marketing site for **Bharat Solutions** (Tirupati, Andhra Pradesh, India), built with
+Marketing site for **Bharat Solutions** (Tirupati, Andhra Pradesh, India), built with
 Next.js (App Router), TypeScript and Tailwind CSS v4.
+
+Pages: `/` (home), `/about`, `/services`, `/services/<slug>` (one per service: web-development,
+mobile-apps, cloud-solutions, cybersecurity, data-analytics, it-support) and `/contact`.
 
 ## Run it
 
@@ -59,12 +62,15 @@ message pre-filled, so no enquiry is lost.
 |---|---|
 | `src/data/site.ts` | **All copy and company facts.** Blocks marked `// Drafted copy — review` were newly written; `// Slot — awaiting data` blocks stay hidden until filled (social links, client logos, testimonials, WhatsApp). |
 | `src/app/globals.css` | **All design tokens**: colour (light + dark), type scale, radius, motion, layout utilities. |
-| `src/components/sections/*` | One file per page section, in page order in `src/app/page.tsx`. |
+| `src/app/**/page.tsx` | One file per route. Inner-page copy is in `aboutPage`, `servicesPage`, `serviceDetails` and `contactPage` in `site.ts`. |
+| `src/components/sections/*` | Page sections, shared between routes (home order is in `src/app/page.tsx`). |
+| `src/components/ui/page-hero.tsx` | Breadcrumb + heading + photo block used at the top of every inner page. |
+| `src/data/images.ts`, `src/assets/images/*` | Photos and their alt text. To use your own photo, replace the file with one of the same name. Sources: `CREDITS.md`. |
 | `src/components/header.tsx` | Sticky header, Services dropdown, mobile drawer. |
 | `src/components/contact-form.tsx`, `src/app/actions.ts`, `src/lib/contact-validation.ts` | Contact form, Server Action, shared validation. |
 | `src/components/logo.tsx`, `public/brand/*` | Vector logo (light, dark, mark). |
 | `src/app/opengraph-image.png`, `icon.svg`, `apple-icon.png` | Social card and icons. |
-| `scripts/generate-seo-files.mjs` | Writes `robots.txt` and `sitemap.xml` before each dev/build. |
+| `scripts/generate-seo-files.mjs` | Writes `robots.txt` and `sitemap.xml` before each dev/build. Add new routes to its list. |
 | `src/lib/contact-transport*.ts` | Form delivery: Server Action (server build) or browser-only (static build). |
 
 ## Design notes
@@ -74,5 +80,7 @@ message pre-filled, so no enquiry is lost.
 - Brand colours from the logo: navy `#0e223e`, orange `#e95c14`. Orange text uses `#b8470f` (light) /
   `#ff7a33` (dark) to meet WCAG AA.
 - Light/dark theme follows the visitor's system setting until they choose one with the toggle.
+- Photos are free-to-use Unsplash stock photos (see `CREDITS.md`). They are illustrative and do
+  not show the company's own team or office, so swap in real photos when you have them.
 - Scroll-reveal animations never hide content without JavaScript and are skipped when the visitor
   has reduced motion turned on.

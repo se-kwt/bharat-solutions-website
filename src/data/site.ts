@@ -82,18 +82,20 @@ export const seo = {
 // ---------------------------------------------------------------------------
 export const nav = {
   links: [
-    { label: "Services", href: "#services", hasMenu: true },
-    { label: "Process", href: "#process" }, // Drafted copy — review (new section)
-    { label: "About", href: "#about" },
-    { label: "FAQ", href: "#faq" }, // Drafted copy — review (new section)
+    { label: "Services", href: "/services", hasMenu: true },
+    { label: "About", href: "/about" },
+    { label: "Process", href: "/#process" }, // Drafted copy — review (new section)
+    { label: "Contact", href: "/contact" },
   ],
-  primaryCta: { label: "Get Started", href: "#contact" },
+  primaryCta: { label: "Get Started", href: "/contact" },
   // Drafted copy — review (secondary action uses the real phone number)
   secondaryCta: { label: "Call us", href: company.phoneHref },
   // Drafted copy — review (dropdown footer line)
   menuFooter: {
     text: "Not sure which service fits? We'll help you scope it.",
-    cta: { label: "Book a free consultation", href: "#contact" },
+    cta: { label: "Book a free consultation", href: "/contact" },
+    // Drafted copy — review
+    overview: { label: "View all services", href: "/services" },
   },
 };
 
@@ -107,8 +109,8 @@ export const hero = {
   titleHighlight: "IT Solutions",
   description:
     "We deliver cutting-edge technology solutions that drive growth, enhance efficiency, and transform businesses across India and beyond.",
-  primaryCta: { label: "Start Your Project", href: "#contact" },
-  secondaryCta: { label: "Our Services", href: "#services" },
+  primaryCta: { label: "Start Your Project", href: "/contact" },
+  secondaryCta: { label: "Our Services", href: "/services" },
   // Drafted copy — review (labels inside the decorative hero mockup)
   visual: {
     label: "Illustration of a Bharat Solutions project workspace showing a project moving from discovery to launch across web, mobile and cloud.",
@@ -192,7 +194,7 @@ export const showcase = {
     "One accountable team from first workshop to long-term support",
     "Solutions shaped around your goals, not a template",
   ],
-  cta: { label: "Talk to our team", href: "#contact" },
+  cta: { label: "More about us", href: "/about" },
   // Drafted copy — review (labels in the decorative diagram)
   diagram: {
     label: "Diagram showing Bharat Solutions connecting web, mobile, cloud, cybersecurity, data analytics and IT support around your business.",
@@ -253,7 +255,7 @@ export const processSection = {
       visual: { title: "Live & supported", rows: ["Deployed", "Monitored", "Supported 24/7"] },
     },
   ],
-  cta: { label: "Start Your Project", href: "#contact" },
+  cta: { label: "Start Your Project", href: "/contact" },
 };
 
 // ---------------------------------------------------------------------------
@@ -315,8 +317,10 @@ export const services = {
       bullets: ["Round-the-clock help desk", "Maintenance and updates", "System monitoring"],
     },
   ],
-  // Drafted copy — review (card link label; Canva used "Learn More" → #contact)
-  cardCta: "Discuss this service",
+  // Drafted copy — review (card link label; Canva used "Learn More")
+  cardCta: "Learn more",
+  // Drafted copy — review
+  overviewCta: { label: "View all services", href: "/services" },
 };
 
 // ---------------------------------------------------------------------------
@@ -352,7 +356,7 @@ export const faq = {
   eyebrow: "FAQ",
   title: "Questions, answered",
   description: "Can't find what you're looking for? Our team is happy to help.",
-  cta: { label: "Ask us anything", href: "#contact" },
+  cta: { label: "Ask us anything", href: "/contact" },
   items: [
     {
       q: "What does the free consultation include?",
@@ -376,7 +380,7 @@ export const faq = {
     },
     {
       q: "How do we get started?",
-      a: "Send us a message using the form below, email contact@bharateksolutions.com or call +91 9800001434. We'll arrange a free consultation at a time that suits you.",
+      a: "Send us a message through our contact page, email contact@bharateksolutions.com or call +91 9800001434. We'll arrange a free consultation at a time that suits you.",
     },
   ],
 };
@@ -389,7 +393,7 @@ export const standards = {
   title: "Our delivery standards",
   description:
     "The commitments we bring to every engagement, whatever its size, so you always know what to expect from us.",
-  cta: { label: "Start a conversation", href: "#contact" },
+  cta: { label: "Start a conversation", href: "/contact" },
   items: [
     {
       icon: "timeline" as IconName,
@@ -421,7 +425,7 @@ export const ctaBand = {
   // Canva contact subhead, used as the band headline
   title: "Ready to transform your business?",
   description: "Contact us today for a free consultation.",
-  primaryCta: { label: "Start Your Project", href: "#contact" },
+  primaryCta: { label: "Start Your Project", href: "/contact" },
   secondaryCta: { label: "Call +91 9800001434", href: company.phoneHref },
 };
 
@@ -471,15 +475,17 @@ export const footer = {
   columns: [
     {
       title: "Services",
-      links: services.items.map((s) => ({ label: s.title, href: "#services" })),
+      links: services.items.map((s) => ({ label: s.title, href: `/services/${s.slug}` })),
     },
     {
       title: "Company",
       links: [
-        { label: "About", href: "#about" },
-        { label: "Process", href: "#process" },
-        { label: "FAQ", href: "#faq" },
-        { label: "Contact", href: "#contact" },
+        { label: "Home", href: "/" },
+        { label: "About", href: "/about" },
+        { label: "Services", href: "/services" },
+        { label: "Process", href: "/#process" },
+        { label: "FAQ", href: "/contact#faq" },
+        { label: "Contact", href: "/contact" },
       ],
     },
   ],
@@ -487,4 +493,178 @@ export const footer = {
   socialLabel: "Follow us on social media",
   rights: "All rights reserved.",
   backToTop: "Back to top",
+};
+
+// ---------------------------------------------------------------------------
+// Inner pages
+// ---------------------------------------------------------------------------
+
+// Drafted copy — review (entire About page apart from the Canva "About Us" paragraph)
+export const aboutPage = {
+  meta: {
+    title: "About Us",
+    description:
+      "Bharat Solutions is a Tirupati-based IT company with over a decade of experience helping businesses across India and beyond with web, mobile, cloud, security, data and support.",
+  },
+  eyebrow: "About Us",
+  title: "A trusted partner for digital transformation",
+  // Canva "About Us" paragraph
+  intro: showcase.body,
+  story: {
+    eyebrow: "Our story",
+    titleLead: "Over a decade",
+    titleRest: "of building technology that works",
+    paragraphs: [
+      "Bharat Solutions grew out of a simple idea: businesses deserve one technology partner who understands the whole picture, not a patchwork of vendors who each see a single piece.",
+      "From our base in Tirupati, Andhra Pradesh, we work with organisations across India and beyond, bringing developers, designers and strategists together on every engagement.",
+    ],
+  },
+  missionVision: [
+    {
+      label: "Our mission",
+      body: "To deliver cutting-edge technology solutions that drive growth, enhance efficiency and transform businesses.",
+    },
+    {
+      label: "Our vision",
+      body: "To be the partner businesses in India and beyond trust first when technology decides what comes next.",
+    },
+  ],
+  values: {
+    eyebrow: "What we value",
+    title: "The principles behind every project",
+    items: [
+      { title: "Listen first", body: "We start with your goals and constraints, and recommend only what genuinely moves you forward." },
+      { title: "Build in the open", body: "Short sprints, regular demos and honest updates mean you always know where things stand." },
+      { title: "Own the outcome", body: "One accountable team stays with your project from the first workshop to long-term support." },
+      { title: "Keep improving", body: "Technology changes quickly. We keep learning so your systems keep pace with your business." },
+    ],
+  },
+  reach: {
+    eyebrow: "Where we work",
+    title: "Rooted in Tirupati, working across India and beyond",
+    body: "Most collaboration happens remotely through calls, demos and shared project tools, so distance is never a barrier to working together.",
+  },
+};
+
+// Drafted copy — review
+export const servicesPage = {
+  meta: {
+    title: "Services",
+    description:
+      "Web development, mobile apps, cloud solutions, cybersecurity, data analytics and 24/7 IT support from Bharat Solutions, tailored to your business.",
+  },
+  eyebrow: services.eyebrow,
+  title: "IT services built around your business",
+  // Canva services subhead
+  intro: services.description,
+};
+
+// Drafted copy — review (detail pages: expanded from the Canva one-line service descriptions)
+export const serviceDetails: Record<
+  string,
+  {
+    intro: string;
+    capabilities: { title: string; body: string }[];
+    deliverables: string[];
+    idealFor: string;
+  }
+> = {
+  "web-development": {
+    intro:
+      "Your website is often the first conversation a customer has with your business. We design and build fast, reliable websites and web applications that make that conversation count.",
+    capabilities: [
+      { title: "Business websites", body: "Clear, responsive sites that explain what you do and turn visitors into enquiries." },
+      { title: "Web applications & portals", body: "Custom tools for customers, partners or staff, built around how your business really works." },
+      { title: "E-commerce & integrations", body: "Online ordering, payments and connections to the systems you already use." },
+      { title: "Performance & SEO-ready builds", body: "Accessible, quick-loading pages with the technical foundations search engines look for." },
+    ],
+    deliverables: ["Responsive design for every screen size", "Content management you can update yourself", "Launch, hosting setup and handover", "Ongoing maintenance and support"],
+    idealFor: "Businesses launching a new site, replacing an outdated one, or moving a manual process online.",
+  },
+  "mobile-apps": {
+    intro:
+      "We build native and cross-platform mobile apps that feel effortless to use, from the first idea and prototype through to app store launch and beyond.",
+    capabilities: [
+      { title: "iOS and Android apps", body: "Native apps that take full advantage of each platform when performance matters most." },
+      { title: "Cross-platform development", body: "One shared codebase for both platforms, so you reach more users sooner." },
+      { title: "UX and interface design", body: "Journeys designed around your users, tested early and refined before build." },
+      { title: "Launch and updates", body: "App store submission, release management and improvements after launch." },
+    ],
+    deliverables: ["Clickable prototype before development", "Apps for iOS, Android or both", "Back-end and API integration", "App store release and support"],
+    idealFor: "Businesses that want to serve customers on the move, or give field teams better tools.",
+  },
+  "cloud-solutions": {
+    intro:
+      "Move to the cloud with confidence. We plan, migrate and run scalable infrastructure that grows with your business and keeps costs under control.",
+    capabilities: [
+      { title: "Cloud migration", body: "A careful, phased move from on-premise or legacy hosting with minimal disruption." },
+      { title: "Scalable infrastructure", body: "Environments that scale up for busy periods and down when demand is quiet." },
+      { title: "Cost and performance tuning", body: "Regular reviews that keep your cloud fast and your monthly bill predictable." },
+      { title: "Backup and recovery", body: "Planned backups and recovery steps so your data and services stay available." },
+    ],
+    deliverables: ["Assessment and migration plan", "Infrastructure setup and configuration", "Monitoring and alerts", "Documentation and handover"],
+    idealFor: "Businesses outgrowing their current hosting, or running systems that are costly to maintain.",
+  },
+  cybersecurity: {
+    intro:
+      "Protect your digital assets and data with practical security that fits how your business works, from assessments to everyday safeguards.",
+    capabilities: [
+      { title: "Security assessments", body: "A clear review of your systems that highlights risks and prioritises what to fix first." },
+      { title: "Data protection", body: "Practices and controls that keep customer and business data safe." },
+      { title: "Access management", body: "The right people get the right access, with safeguards against misuse." },
+      { title: "Threat safeguards", body: "Monitoring, updates and protections that reduce the chance of an incident." },
+    ],
+    deliverables: ["Risk assessment report", "Prioritised improvement plan", "Implementation of safeguards", "Guidance for your team"],
+    idealFor: "Businesses handling customer data, or anyone unsure how well their systems are protected.",
+  },
+  "data-analytics": {
+    intro:
+      "Turn your data into actionable insights. We bring scattered data together and present it in dashboards and reports that help you decide with confidence.",
+    capabilities: [
+      { title: "Dashboards and reporting", body: "Clear, always-current views of the numbers that matter to your business." },
+      { title: "Data integration", body: "Connect spreadsheets, apps and databases into one reliable source of truth." },
+      { title: "Insights for decisions", body: "Analysis that answers real questions about customers, operations and growth." },
+      { title: "Automated reporting", body: "Regular reports delivered automatically, so nobody has to build them by hand." },
+    ],
+    deliverables: ["Data audit and plan", "Integrated data sources", "Interactive dashboards", "Training for your team"],
+    idealFor: "Businesses with data spread across tools, or decisions still made on gut feeling.",
+  },
+  "it-support": {
+    intro:
+      "Keep your systems running smoothly with 24/7 technical support and maintenance, so your team can focus on the work that matters.",
+    capabilities: [
+      { title: "Round-the-clock help desk", body: "Help is a call or email away, day or night, whenever something goes wrong." },
+      { title: "Maintenance and updates", body: "Regular updates and checks that prevent problems before they start." },
+      { title: "System monitoring", body: "We watch your critical systems and respond quickly when something needs attention." },
+      { title: "Ongoing improvements", body: "Practical recommendations that keep your technology aligned with your growth." },
+    ],
+    deliverables: ["24/7 support access", "Scheduled maintenance", "Monitoring and incident response", "Regular health reports"],
+    idealFor: "Businesses without an in-house IT team, or teams that need cover outside office hours.",
+  },
+};
+
+// Drafted copy — review
+export const serviceDetailCopy = {
+  capabilitiesEyebrow: "What's included",
+  capabilitiesTitle: "How we can help",
+  deliverablesTitle: "What you get",
+  idealForLabel: "Ideal for",
+  processTitle: "How we deliver it",
+  relatedTitle: "Explore other services",
+  enquireLabel: "Enquire about this service",
+  backLabel: "All services",
+};
+
+// Drafted copy — review
+export const contactPage = {
+  meta: {
+    title: "Contact",
+    description:
+      "Contact Bharat Solutions for a free consultation. Email contact@bharateksolutions.com or call +91 9800001434.",
+  },
+  eyebrow: contact.eyebrow,
+  title: "Let's talk about your project",
+  // Canva contact subhead
+  intro: contact.description,
+  responseNote: "We reply to every enquiry, usually within one working day.",
 };

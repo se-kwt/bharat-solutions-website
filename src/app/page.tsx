@@ -1,6 +1,4 @@
-import { Footer } from "@/components/footer";
-import { Header } from "@/components/header";
-import { Contact } from "@/components/sections/contact";
+import { SiteShell } from "@/components/site-shell";
 import { CtaBand } from "@/components/sections/cta-band";
 import { Faq } from "@/components/sections/faq";
 import { Hero } from "@/components/sections/hero";
@@ -13,21 +11,16 @@ import { Standards } from "@/components/sections/standards";
 
 export default function Home() {
   return (
-    <>
-      <Header />
-      <main id="main" tabIndex={-1} className="outline-none">
-        <Hero />
-        <Pillars />
-        <Showcase />
-        <Process />
-        <Services />
-        <Proof />
-        <Faq />
-        <Standards />
-        <CtaBand />
-        <Contact />
-      </main>
-      <Footer />
-    </>
+    <SiteShell>
+      <Hero />
+      <Pillars />
+      <Showcase />
+      <Process />
+      <Services />
+      <Proof />
+      <Faq />
+      <Standards />
+      <CtaBand />
+    </SiteShell>
   );
 }

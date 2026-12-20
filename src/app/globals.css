@@ -302,6 +302,22 @@ html.js [data-trace][data-enter-initial]:not([data-enter]) .clinia-trace {
   animation: clinia-redraw 750ms var(--ease-redraw) both;
 }
 
+/* Quieter variant for dense link lists: the underline only draws in on hover / focus */
+.link-reveal {
+  background: linear-gradient(currentcolor, currentcolor) 0 100% / 0 1px no-repeat;
+  padding-bottom: 2px;
+  transition: background-size 750ms var(--ease-redraw);
+}
+@media (hover: hover) {
+  .link-reveal:hover {
+    background-size: 100% 1px;
+  }
+}
+.link-reveal:focus-visible,
+.link-reveal[aria-current="page"] {
+  background-size: 100% 1px;
+}
+
 /* Loops pause while off screen or when the tab is hidden */
 [data-loop]:not([data-playing]) * {
   animation-play-state: paused !important;

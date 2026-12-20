@@ -2,6 +2,7 @@ import { CopyrightYear } from "@/components/copyright-year";
 import { Icon } from "@/components/icons";
 import { Logo } from "@/components/logo";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { SiteLink } from "@/components/ui/site-link";
 import { company, footer } from "@/data/site";
 
 const socialMeta = [
@@ -13,14 +14,14 @@ const socialMeta = [
 export function Footer() {
   const socials = socialMeta.filter((s) => company.social[s.key]);
   const linkClass =
-    "link-redraw text-body-m text-muted-foreground transition-colors duration-200 hover:text-foreground";
+    "link-reveal text-body-m text-muted-foreground transition-colors duration-200 hover:text-foreground";
   return (
     <footer className="border-t border-hairline">
       <div className="container-site">
         <div className="grid gap-8 py-12 lg:grid-cols-12 lg:gap-5 lg:py-16">
-          <a href="#home" className="w-fit rounded-xs text-brand dark:text-white lg:col-span-5" aria-label={`${company.name} — back to top`}>
+          <SiteLink href="/" className="w-fit rounded-xs text-brand dark:text-white lg:col-span-5" aria-label={`${company.name} — home`}>
             <Logo className="h-11 w-auto" />
-          </a>
+          </SiteLink>
           <p className="max-w-[22ch] font-display text-display-3 font-[350] lg:col-span-6 lg:col-start-7">
             {company.footerStatement}
           </p>
@@ -57,9 +58,9 @@ export function Footer() {
               <ul className="space-y-2.5">
                 {col.links.map((l) => (
                   <li key={l.label}>
-                    <a href={l.href} className={linkClass}>
+                    <SiteLink href={l.href} className={linkClass}>
                       {l.label}
-                    </a>
+                    </SiteLink>
                   </li>
                 ))}
               </ul>
@@ -85,7 +86,7 @@ export function Footer() {
             © <CopyrightYear /> {company.name}. {footer.rights}
           </p>
           <div className="flex items-center gap-5">
-            <a href="#home" className="inline-flex items-center gap-2 hover:text-foreground">
+            <a href="#top" className="inline-flex items-center gap-2 hover:text-foreground">
               {footer.backToTop}
               <Icon name="arrow-up" className="size-4" />
             </a>

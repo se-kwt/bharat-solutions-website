@@ -3,9 +3,8 @@
 import { useActionState, useEffect, useRef, useState, type FormEvent } from "react";
 import { sendContact } from "@/lib/contact-transport";
 import { Icon } from "@/components/icons";
-import { PREFILL_EVENT } from "@/components/prefill-link";
 import { Button } from "@/components/ui/button";
-import { contact } from "@/data/site";
+import { contact, services } from "@/data/site";
 import {
   LIMITS,
   readValues,
@@ -33,14 +32,13 @@ export function ContactForm() {
   const values: Partial<ContactValues> =
     state.status === "invalid" || state.status === "error" ? state.values : {};
 
-  // Pre-fill the subject when a service card's link is used.
+  // Pre-fill the subject when arriving from a service page (/contact/?service=<slug>).
   useEffect(() => {
-    const onPrefill = (e: Event) => {
-      const subject = (e as CustomEvent<string>).detail;
-      if (subjectRef.current) subjectRef.current.value = `Enquiry about ${subject}`;
-    };
-    window.addEventListener(PREFILL_EVENT, onPrefill);
-    return () => window.removeEventListener(PREFILL_EVENT, onPrefill);
+    const slug = new URLSearchParams(window.location.search).get("service");
+    const service = services.items.find((s) => s.slug === slug);
+    if (service && subjectRef.current && !subjectRef.current.value) {
+      subjectRef.current.value = `Enquiry about ${service.title}`;
+    }
   }, []);
 
   // Open the visitor's email app when the server has no email provider configured.

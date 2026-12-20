@@ -2,7 +2,6 @@ import Link from "next/link";
 import { Logo } from "@/components/logo";
 import { ButtonLink } from "@/components/ui/button";
 import { company } from "@/data/site";
-import { withBase } from "@/lib/base-path";
 
 // Drafted copy — review
 export default function NotFound() {
@@ -16,7 +15,7 @@ export default function NotFound() {
       <p className="max-w-md text-muted-foreground">
         The link may be out of date. Head back to the homepage to explore our services or get in touch.
       </p>
-      <ButtonLink href={withBase("/")}>Back to homepage</ButtonLink>
+      <ButtonLink href="/">Back to homepage</ButtonLink>
     </main>
   );
 }
